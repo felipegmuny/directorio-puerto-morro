@@ -1,8 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  Phone, MessageCircle, Heart, Search, ChevronRight, X, Clock, Sparkles, Star, Send, CheckCircle2
+import {
+  Phone,
+  MessageCircle,
+  Heart,
+  Search,
+  ChevronRight,
+  X,
+  Clock,
+  Sparkles,
+  Star,
+  Send,
+  CheckCircle2
 } from "lucide-react";
 
 const categoriesData = {
@@ -328,28 +338,43 @@ const emergencyContacts = [
   { name: "Vevagas / Vedegas (Fugas)", phone: "0424-8594719", note: "Alt: 0424-8025026", emoji: "⛽" },
   { name: "PoliSotillo (Caribbean Mall)", phone: "0424-8784898", note: "Casilla de seguridad policial", emoji: "🚓" },
   { name: "Protección Civil Sotillo", phone: "0422-7447232", note: "Alt: 0422-7447231 / 0422-7447233", emoji: "🛟" },
-  { name: "Condominio y Ambiente", phone: "0416-6811855", note: "Dirección de ambiente y gestión", emoji: "🌿" },
+  { name: "Planeamiento Urbano Sotillo", phone: "0412-1867669", note: "Alcaldía de Sotillo", emoji: "📐" },
   { name: "Bomberos Lechería", phone: "0281-9923730", note: "Atención e incendios Urbaneja", emoji: "🚒" },
   { name: "Poliurbaneja", phone: "0412-0410410", note: "Policía Municipal de Urbaneja", emoji: "🚓" },
   { name: "Hospital Luis Razetti", phone: "0281-2676740", note: "Hospital Universitario", emoji: "🏥" },
   { name: "PCP Centro Médico Total", phone: "0424-8134507", note: "Prevención Lechería", emoji: "🩺" },
-  { name: "CORPOELEC", phone: "0424-8784898", note: "Reporte de fallas eléctricas", emoji: "⚡" },
+  { name: "CORPOELEC", phone: "0281-2662926", note: "Reporte de fallas eléctricas", emoji: "⚡" },
   { name: "Clínica Imasur", phone: "0424-8226703", note: "Servicio al cliente: 0412-5838136 • Emerg. Dr. Mendoza / Dra. Barrera 0412-9427444", emoji: "🏥" }
 ];
 
 const condoContacts = [
-  { name: "Oficina ASOPROPMO", role: "Atención General", phone: "0424-8612508", emoji: "🏢" }
+  { name: "Oficina ASOPROPMO", role: "Atención General", phone: "0424-8612508", emoji: "🏢" },
+  { name: "Alejandra Hernández", role: "Administración", phone: "N/A", emoji: "📋" },
+  { name: "Leitza", role: "Administración", phone: "N/A", emoji: "📋" },
+  { name: "Vanesa", role: "Administración", phone: "N/A", emoji: "📋" },
+  { name: "Rodolfo La Rosa", role: "Servicios Generales", phone: "N/A", emoji: "🔧" },
+  { name: "Jesús Cumana", role: "Servicios Generales", phone: "N/A", emoji: "🔧" },
+  { name: "Carlos Infante", role: "Servicios Generales", phone: "N/A", emoji: "🔧" },
+  { name: "Nohelys Ortiz Diaz", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Antoun Beilouni", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Alida de Noriega", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Yenni Romero", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Zoila Gomez", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Lys Castillo", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Eduardo Delgado", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Carmen Rasines", role: "Junta Directiva", phone: "N/A", emoji: "👥" },
+  { name: "Faten Antabi", role: "Junta Directiva", phone: "N/A", emoji: "👥" }
 ];
 
 export default function HomeDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategoryKey, setSelectedCategoryKey] = useState(null);
-
   const [suggestionMessage, setSuggestionMessage] = useState("");
   const [suggestionContact, setSuggestionContact] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [showDemoSuccess, setShowDemoSuccess] = useState(false);
-  
+
+  // Estado para el acordeón de contactos del condominio
   const [showCondoContacts, setShowCondoContacts] = useState(false);
 
   const activeCategory = selectedCategoryKey ? categoriesData[selectedCategoryKey] : null;
@@ -357,7 +382,6 @@ export default function HomeDirectory() {
   const handleSimulatedSubmit = (e) => {
     e.preventDefault();
     if (!suggestionMessage.trim()) return;
-
     setIsSending(true);
     setTimeout(() => {
       setIsSending(false);
@@ -370,14 +394,12 @@ export default function HomeDirectory() {
 
   return (
     <div className="min-h-screen bg-[#0b132b] text-slate-800 font-sans antialiased selection:bg-rose-300 selection:text-rose-900">
-      
       {/* 1. Cabecera */}
-      <header 
+      <header
         className="relative py-14 px-4 text-center overflow-hidden bg-cover bg-center bg-no-repeat shadow-lg"
         style={{ backgroundImage: "url('/residencia.jpg')" }}
       >
         <div className="absolute inset-0 bg-[#0b132b]/80 backdrop-blur-[2px] pointer-events-none" />
-
         <div className="absolute inset-0 pointer-events-none opacity-40">
           <Star className="w-3 h-3 text-amber-200 absolute top-4 left-10 animate-pulse" />
           <Star className="w-4 h-4 text-amber-100 absolute top-12 right-20 animate-pulse" />
@@ -391,13 +413,11 @@ export default function HomeDirectory() {
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <span>Directorio Comunitario Oficial</span>
           </div>
-
           <h1 className="text-4xl sm:text-6xl font-serif tracking-tight text-white drop-shadow-md flex items-center justify-center gap-3">
             <span className="text-amber-300 text-2xl sm:text-3xl">✦</span>
             <span>Puerto Morro</span>
             <span className="text-amber-300 text-2xl sm:text-3xl">✦</span>
           </h1>
-
           <p className="text-slate-200 text-sm sm:text-base max-w-lg mx-auto font-light leading-relaxed drop-shadow-xs">
             Red de servicios, profesionales, comercios y números de atención de nuestra comunidad
           </p>
@@ -407,7 +427,6 @@ export default function HomeDirectory() {
       {/* 2. Lienzo Principal */}
       <main className="max-w-5xl mx-auto px-4 pb-16">
         <div className="bg-[#fffdf9] rounded-[2.5rem] p-6 sm:p-10 border-4 border-amber-100/60 shadow-2xl space-y-10 relative overflow-hidden -mt-6">
-          
           <div className="absolute top-4 left-4 text-amber-300/40 text-xl pointer-events-none">🌿</div>
           <div className="absolute top-4 right-4 text-amber-300/40 text-xl pointer-events-none">🌿</div>
           <div className="absolute bottom-4 left-4 text-amber-300/40 text-xl pointer-events-none">🌸</div>
@@ -423,16 +442,18 @@ export default function HomeDirectory() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {emergencyContacts.map((item, idx) => (
-                <a 
-                  key={idx} 
-                  href={`tel:${item.phone.replace(/[^0-9+]/g, '')}`}
+                <a
+                  key={idx}
+                  href={`tel:${item.phone.replace(/[^0-9+]/g, "")}`}
                   className="bg-white p-4 rounded-2xl border border-rose-100 hover:border-rose-300 hover:shadow-md transition-all group flex flex-col items-center text-center justify-between space-y-3"
                 >
                   <div className="text-3xl group-hover:scale-125 transition-transform">
                     {item.emoji}
                   </div>
                   <div>
-                    <p className="font-serif font-bold text-slate-800 text-base group-hover:text-rose-600 transition">{item.name}</p>
+                    <p className="font-serif font-bold text-slate-800 text-base group-hover:text-rose-600 transition">
+                      {item.name}
+                    </p>
                     <p className="text-[11px] text-slate-500 mt-0.5">{item.note}</p>
                   </div>
                   <div className="flex items-center text-rose-600 font-extrabold text-xs gap-1.5 bg-rose-50/80 px-3 py-1.5 rounded-full border border-rose-100">
@@ -446,32 +467,45 @@ export default function HomeDirectory() {
 
           {/* 4. Panel del Condominio ASOPROPMO (Desplegable) */}
           <section className="bg-slate-50 border-2 border-slate-200 rounded-3xl shadow-xs relative overflow-hidden transition-all duration-300">
-            <button 
+            <button
               onClick={() => setShowCondoContacts(!showCondoContacts)}
               className="w-full p-6 flex items-center justify-between text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <span className="text-2xl">🏢</span>
-                <h2 className="font-serif font-bold text-xl text-left">Directorio Administrativo y Condominio ASOPROPMO</h2>
+                <h2 className="font-serif font-bold text-xl text-left">
+                  Directorio Administrativo y Condominio ASOPROPMO
+                </h2>
               </div>
-              <ChevronRight className={`w-6 h-6 text-slate-400 transition-transform duration-300 ${showCondoContacts ? 'rotate-90' : ''}`} />
+              <ChevronRight
+                className={`w-6 h-6 text-slate-400 transition-transform duration-300 ${
+                  showCondoContacts ? "rotate-90" : ""
+                }`}
+              />
             </button>
 
+            {/* Solo se renderiza si showCondoContacts es verdadero */}
             {showCondoContacts && (
               <div className="p-6 pt-0 border-t border-slate-200 mt-2 animate-in slide-in-from-top-2 duration-300">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-4">
                   {condoContacts.map((item, idx) => (
-                    <a 
-                      key={idx} 
-                      href={item.phone !== "N/A" ? `tel:${item.phone.replace(/[^0-9+]/g, '')}` : "#"}
-                      className={`bg-white p-4 rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all group flex flex-col items-center text-center justify-between space-y-3 ${item.phone === "N/A" ? "cursor-default" : ""}`}
+                    <a
+                      key={idx}
+                      href={item.phone !== "N/A" ? `tel:${item.phone.replace(/[^0-9+]/g, "")}` : "#"}
+                      className={`bg-white p-4 rounded-2xl border border-slate-200 hover:border-slate-400 hover:shadow-md transition-all group flex flex-col items-center text-center justify-between space-y-3 ${
+                        item.phone === "N/A" ? "cursor-default" : ""
+                      }`}
                     >
                       <div className="text-3xl group-hover:scale-125 transition-transform">
                         {item.emoji}
                       </div>
                       <div>
-                        <p className="font-serif font-bold text-slate-800 text-base group-hover:text-slate-600 transition">{item.name}</p>
-                        <p className="text-[11px] text-slate-500 mt-0.5 font-bold uppercase tracking-wider">{item.role}</p>
+                        <p className="font-serif font-bold text-slate-800 text-base group-hover:text-slate-600 transition">
+                          {item.name}
+                        </p>
+                        <p className="text-[11px] text-slate-500 mt-0.5 font-bold uppercase tracking-wider">
+                          {item.role}
+                        </p>
                       </div>
                       {item.phone !== "N/A" && (
                         <div className="flex items-center text-slate-600 font-extrabold text-xs gap-1.5 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
@@ -489,7 +523,7 @@ export default function HomeDirectory() {
           {/* 5. Buscador */}
           <div className="relative max-w-2xl mx-auto">
             <Search className="absolute left-5 top-4 w-5 h-5 text-rose-300" />
-            <input 
+            <input
               type="text"
               placeholder="Buscar por servicio, profesión o palabra clave (ej. taxi, plomero, médico)..."
               value={searchTerm}
@@ -507,27 +541,33 @@ export default function HomeDirectory() {
                 <span className="text-emerald-500">🌿</span>
               </h2>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {Object.entries(categoriesData).map(([key, cat]) => {
                 const query = searchTerm.toLowerCase();
-                const matchesSearch = searchTerm === "" || 
+                const matchesSearch =
+                  searchTerm === "" ||
                   cat.title.toLowerCase().includes(query) ||
-                  cat.subcategories.some(sub => sub.name.toLowerCase().includes(query)) ||
-                  cat.providers.some(p => p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query));
+                  cat.subcategories.some((sub) => sub.name.toLowerCase().includes(query)) ||
+                  cat.providers.some(
+                    (p) =>
+                      p.name.toLowerCase().includes(query) ||
+                      p.description.toLowerCase().includes(query)
+                  );
 
                 if (!matchesSearch) return null;
 
                 return (
-                  <div 
+                  <div
                     key={key}
                     onClick={() => setSelectedCategoryKey(key)}
                     className={`bg-white p-6 rounded-[2rem] border-2 ${cat.borderColor} hover:shadow-xl transition-all duration-300 cursor-pointer flex items-start gap-4 group relative overflow-hidden`}
                   >
-                    <div className={`p-3.5 ${cat.bgColor} rounded-2xl group-hover:scale-110 transition-transform shrink-0 border border-white shadow-2xs text-2xl flex items-center justify-center`}>
+                    <div
+                      className={`p-3.5 ${cat.bgColor} rounded-2xl group-hover:scale-110 transition-transform shrink-0 border border-white shadow-2xs text-2xl flex items-center justify-center`}
+                    >
                       {cat.emoji}
                     </div>
-
                     <div className="flex-1 space-y-2">
                       <div className="flex items-center justify-between">
                         <h3 className="font-serif font-bold text-slate-800 group-hover:text-rose-600 transition text-base leading-snug">
@@ -535,13 +575,15 @@ export default function HomeDirectory() {
                         </h3>
                         <ChevronRight className="w-5 h-5 text-slate-300 group-hover:translate-x-1 group-hover:text-rose-500 transition shrink-0" />
                       </div>
-                      
-                      <p className="text-xs text-slate-500 leading-relaxed font-light">{cat.description}</p>
-                      
+
+                      <p className="text-xs text-slate-500 leading-relaxed font-light">
+                        {cat.description}
+                      </p>
+
                       <div className="flex flex-wrap gap-1.5 pt-2">
                         {cat.subcategories.map((sub, i) => (
-                          <span 
-                            key={i} 
+                          <span
+                            key={i}
                             className={`text-[11px] font-medium px-3 py-1 rounded-full ${sub.bg} ${sub.text} border border-white shadow-2xs`}
                           >
                             {sub.name}
@@ -559,7 +601,9 @@ export default function HomeDirectory() {
           <section className="bg-gradient-to-br from-rose-50/60 via-amber-50/40 to-sky-50/50 border-2 border-rose-200/80 rounded-3xl p-6 sm:p-8 space-y-4 relative">
             <div className="text-center space-y-1">
               <span className="text-3xl">💌</span>
-              <h3 className="font-serif font-bold text-xl text-slate-800">¿Tienes alguna sugerencia o nuevo contacto?</h3>
+              <h3 className="font-serif font-bold text-xl text-slate-800">
+                ¿Tienes alguna sugerencia o nuevo contacto?
+              </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto font-light">
                 Ayúdanos a mantener actualizado el directorio de Puerto Morro. Escríbenos tu propuesta a continuación.
               </p>
@@ -567,7 +611,7 @@ export default function HomeDirectory() {
 
             <form onSubmit={handleSimulatedSubmit} className="max-w-xl mx-auto space-y-3 pt-2">
               <div>
-                <input 
+                <input
                   type="text"
                   placeholder="Tu nombre o casa/apartamento (Opcional)"
                   value={suggestionContact}
@@ -575,9 +619,8 @@ export default function HomeDirectory() {
                   className="w-full px-4 py-3 bg-white border border-rose-200/80 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300 placeholder:text-slate-400"
                 />
               </div>
-
               <div>
-                <textarea 
+                <textarea
                   rows={3}
                   required
                   placeholder="Escribe aquí tu sugerencia, corrección o nuevo servicio que te gustaría agregar..."
@@ -594,7 +637,7 @@ export default function HomeDirectory() {
                 </div>
               )}
 
-              <button 
+              <button
                 type="submit"
                 disabled={isSending}
                 className="w-full py-3 px-6 bg-slate-800 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
@@ -610,7 +653,6 @@ export default function HomeDirectory() {
               </button>
             </form>
           </section>
-
         </div>
       </main>
 
@@ -618,18 +660,19 @@ export default function HomeDirectory() {
       {activeCategory && (
         <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-[#fffdfa] w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 border-4 border-rose-100">
-            
             <div className="flex items-center justify-between p-6 border-b border-rose-100 bg-rose-50/50">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-white rounded-2xl text-2xl shadow-2xs border border-rose-100">
                   {activeCategory.emoji}
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-lg text-slate-800">{activeCategory.title}</h3>
+                  <h3 className="font-serif font-bold text-lg text-slate-800">
+                    {activeCategory.title}
+                  </h3>
                   <p className="text-xs text-slate-500">Contactos disponibles en la comunidad</p>
                 </div>
               </div>
-              <button 
+              <button
                 onClick={() => setSelectedCategoryKey(null)}
                 className="p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-rose-100 transition"
               >
@@ -639,16 +682,21 @@ export default function HomeDirectory() {
 
             <div className="p-6 max-h-[65vh] overflow-y-auto space-y-4">
               {activeCategory.providers.map((prov, i) => (
-                <div key={i} className="p-5 rounded-2xl border-2 border-rose-100/70 bg-white shadow-2xs space-y-3">
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl border-2 border-rose-100/70 bg-white shadow-2xs space-y-3"
+                >
                   <div>
                     <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-100 mb-1">
                       {prov.subcategory}
                     </span>
                     <h4 className="font-serif font-bold text-slate-800 text-base">{prov.name}</h4>
                   </div>
-                  
-                  <p className="text-xs text-slate-600 leading-relaxed font-light">{prov.description}</p>
-                  
+
+                  <p className="text-xs text-slate-600 leading-relaxed font-light">
+                    {prov.description}
+                  </p>
+
                   {prov.schedule && (
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -664,7 +712,7 @@ export default function HomeDirectory() {
 
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     {prov.whatsapp && (
-                      <a 
+                      <a
                         href={`https://wa.me/${prov.whatsapp}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -674,7 +722,7 @@ export default function HomeDirectory() {
                         <span>WhatsApp</span>
                       </a>
                     )}
-                    <a 
+                    <a
                       href={`tel:${prov.phone}`}
                       className="inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-rose-500 text-white text-xs font-bold py-2.5 px-3 rounded-full transition shadow-xs"
                     >
@@ -687,7 +735,7 @@ export default function HomeDirectory() {
             </div>
 
             <div className="p-4 bg-rose-50/50 border-t border-rose-100 text-center">
-              <button 
+              <button
                 onClick={() => setSelectedCategoryKey(null)}
                 className="text-xs font-bold text-rose-600 hover:text-rose-800 transition"
               >
