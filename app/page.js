@@ -344,7 +344,8 @@ const emergencyContacts = [
   { name: "Hospital Luis Razetti", phone: "0281-2676740", note: "Hospital Universitario", emoji: "🏥" },
   { name: "PCP Centro Médico Total", phone: "0424-8134507", note: "Prevención Lechería", emoji: "🩺" },
   { name: "CORPOELEC", phone: "0281-2662926", note: "Reporte de fallas eléctricas", emoji: "⚡" },
-  { name: "Clínica Imasur", phone: "0424-8226703", note: "Servicio al cliente: 0412-5838136 • Emerg. Dr. Mendoza / Dra. Barrera 0412-9427444", emoji: "🏥" }
+  { name: "Clínica Imasur", phone: "0424-8226703", note: "Servicio al cliente: 0412-5838136 • Emerg. Dr. Mendoza / Dra. Barrera 0412-9427444", emoji: "🏥" },
+  { name: "La Llave Mágica (Cerrajería)", phone: "0414-8188209", note: "Número de emergencia", emoji: "🔑" }
 ];
 
 const condoContacts = [
