@@ -362,6 +362,13 @@ const categoriesData = {
         description: "María Asfur • Bellísimas prendas en acero inoxidable • Villa 426",
         phone: "0424-8096628",
         whatsapp: "584248096628"
+      },
+      {
+        name: "Pizzería Il Portafoglio",
+        subcategory: "Alimentos/Bodega",
+        description: "Jean Perez • Pizzas • Villa 334",
+        phone: "0412-0429824",
+        whatsapp: "584120429824"
       }
     ]
   }
