@@ -183,7 +183,8 @@ const categoriesData = {
       { name: "Barbería", bg: "bg-slate-200/80", text: "text-slate-800" },
       { name: "Eventos", bg: "bg-fuchsia-100/80", text: "text-fuchsia-800" },
       { name: "Asesoría", bg: "bg-blue-100/80", text: "text-blue-800" },
-      { name: "Papelería / Impresión", bg: "bg-cyan-100/80", text: "text-cyan-800" }
+      { name: "Papelería / Impresión", bg: "bg-cyan-100/80", text: "text-cyan-800" },
+      { name: "Moda / Confección", bg: "bg-violet-100/80", text: "text-violet-800" }
     ],
     providers: [
       {
@@ -340,6 +341,13 @@ const categoriesData = {
         description: "Venta de pasapalos, pan de jamón y comida árabe • Villa 428",
         phone: "0414-7833093",
         whatsapp: "584147833093"
+      },
+      {
+        name: "Servicios de Confección y Diseño de Moda",
+        subcategory: "Moda / Confección",
+        description: "Angelina Da Silva • Desde ropa básica hasta vestidos de gala • Villa 559",
+        phone: "0424-8332430",
+        whatsapp: "584248332430"
       }
     ]
   }
