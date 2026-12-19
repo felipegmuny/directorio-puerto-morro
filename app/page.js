@@ -182,7 +182,8 @@ const categoriesData = {
       { name: "Estética y Belleza", bg: "bg-pink-100/80", text: "text-pink-800" },
       { name: "Barbería", bg: "bg-slate-200/80", text: "text-slate-800" },
       { name: "Eventos", bg: "bg-fuchsia-100/80", text: "text-fuchsia-800" },
-      { name: "Asesoría", bg: "bg-blue-100/80", text: "text-blue-800" }
+      { name: "Asesoría", bg: "bg-blue-100/80", text: "text-blue-800" },
+      { name: "Papelería / Impresión", bg: "bg-cyan-100/80", text: "text-cyan-800" }
     ],
     providers: [
       {
@@ -325,6 +326,20 @@ const categoriesData = {
         description: "Chadia Antar • Villa 658",
         phone: "0424-8735647",
         whatsapp: "584248735647"
+      },
+      {
+        name: "Servicio de Fotocopias, Escaneos y Trabajos Escolares",
+        subcategory: "Papelería / Impresión",
+        description: "Fotocopias, escaneos y trabajos escolares • Villa 428",
+        phone: "0414-8023938",
+        whatsapp: "584148023938"
+      },
+      {
+        name: "Delicias Batman (@deliciasbatman.ve)",
+        subcategory: "Alimentos/Bodega",
+        description: "Venta de pasapalos, pan de jamón y comida árabe • Villa 428",
+        phone: "0414-7833093",
+        whatsapp: "584147833093"
       }
     ]
   }
