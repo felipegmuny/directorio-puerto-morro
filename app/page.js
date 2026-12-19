@@ -348,6 +348,20 @@ const categoriesData = {
         description: "Angelina Da Silva • Desde ropa básica hasta vestidos de gala • Villa 559",
         phone: "0424-8332430",
         whatsapp: "584248332430"
+      },
+      {
+        name: "Servicio de Peluquería",
+        subcategory: "Estética y Belleza",
+        description: "María Asfur • Cortes, secados, tintes y alisados • Villa 426",
+        phone: "0424-8096628",
+        whatsapp: "584248096628"
+      },
+      {
+        name: "Bisutería (Acero Inoxidable)",
+        subcategory: "Bisutería",
+        description: "María Asfur • Bellísimas prendas en acero inoxidable • Villa 426",
+        phone: "0424-8096628",
+        whatsapp: "584248096628"
       }
     ]
   }
