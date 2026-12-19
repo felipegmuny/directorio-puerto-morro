@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Phone,
   MessageCircle,
@@ -414,6 +414,7 @@ const condoContacts = [
 export default function HomeDirectory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategoryKey, setSelectedCategoryKey] = useState(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState(null);
   const [suggestionMessage, setSuggestionMessage] = useState("");
   const [suggestionContact, setSuggestionContact] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -422,7 +423,37 @@ export default function HomeDirectory() {
   // Estado para el acordeón de contactos del condominio
   const [showCondoContacts, setShowCondoContacts] = useState(false);
 
+  const filterScrollRef = useRef(null);
+  const providersScrollRef = useRef(null);
+
   const activeCategory = selectedCategoryKey ? categoriesData[selectedCategoryKey] : null;
+  const filteredProviders = activeCategory
+    ? selectedSubcategory
+      ? activeCategory.providers.filter((prov) => prov.subcategory === selectedSubcategory)
+      : activeCategory.providers
+    : [];
+
+  const openCategory = (key, subcategory = null) => {
+    setSelectedCategoryKey(key);
+    setSelectedSubcategory(subcategory);
+  };
+
+  const closeModal = () => {
+    setSelectedCategoryKey(null);
+    setSelectedSubcategory(null);
+  };
+
+  useEffect(() => {
+    if (selectedCategoryKey && filterScrollRef.current) {
+      const activeBtn = filterScrollRef.current.querySelector('[data-active="true"]');
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+    if (providersScrollRef.current) {
+      providersScrollRef.current.scrollTop = 0;
+    }
+  }, [selectedCategoryKey, selectedSubcategory]);
 
   const handleSimulatedSubmit = (e) => {
     e.preventDefault();
@@ -605,7 +636,7 @@ export default function HomeDirectory() {
                 return (
                   <div
                     key={key}
-                    onClick={() => setSelectedCategoryKey(key)}
+                    onClick={() => openCategory(key, null)}
                     className={`bg-white p-6 rounded-[2rem] border-2 ${cat.borderColor} hover:shadow-xl transition-all duration-300 cursor-pointer flex items-start gap-4 group relative overflow-hidden`}
                   >
                     <div
@@ -627,12 +658,17 @@ export default function HomeDirectory() {
 
                       <div className="flex flex-wrap gap-1.5 pt-2">
                         {cat.subcategories.map((sub, i) => (
-                          <span
+                          <button
                             key={i}
-                            className={`text-[11px] font-medium px-3 py-1 rounded-full ${sub.bg} ${sub.text} border border-white shadow-2xs`}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              openCategory(key, sub.name);
+                            }}
+                            className={`text-[11px] font-medium px-3 py-1 rounded-full ${sub.bg} ${sub.text} border border-white shadow-2xs cursor-pointer hover:brightness-95 hover:scale-105 active:scale-95 transition focus:outline-none focus:ring-2 focus:ring-rose-300`}
                           >
                             {sub.name}
-                          </span>
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -703,86 +739,151 @@ export default function HomeDirectory() {
 
       {/* 8. Modal */}
       {activeCategory && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-[#fffdfa] w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 border-4 border-rose-100">
-            <div className="flex items-center justify-between p-6 border-b border-rose-100 bg-rose-50/50">
+        <div
+          onClick={closeModal}
+          className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#fffdfa] w-full max-w-lg max-h-[90vh] flex flex-col rounded-[2.5rem] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 border-4 border-rose-100"
+          >
+            {/* Cabecera fija del modal */}
+            <div className="flex items-center justify-between p-6 border-b border-rose-100 bg-rose-50/50 shrink-0">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-white rounded-2xl text-2xl shadow-2xs border border-rose-100">
                   {activeCategory.emoji}
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-lg text-slate-800">
+                  <h3 className="font-serif font-bold text-lg text-slate-800 leading-snug">
                     {activeCategory.title}
                   </h3>
-                  <p className="text-xs text-slate-500">Contactos disponibles en la comunidad</p>
+                  <p className="text-xs text-slate-500">
+                    {filteredProviders.length === 1
+                      ? "1 contacto disponible"
+                      : `${filteredProviders.length} contactos disponibles`}
+                    {selectedSubcategory ? ` en ${selectedSubcategory}` : " en la comunidad"}
+                  </p>
                 </div>
               </div>
               <button
-                onClick={() => setSelectedCategoryKey(null)}
-                className="p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-rose-100 transition"
+                type="button"
+                onClick={closeModal}
+                className="p-2 text-slate-400 hover:text-slate-700 rounded-full hover:bg-rose-100 transition cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 max-h-[65vh] overflow-y-auto space-y-4">
-              {activeCategory.providers.map((prov, i) => (
-                <div
-                  key={i}
-                  className="p-5 rounded-2xl border-2 border-rose-100/70 bg-white shadow-2xs space-y-3"
-                >
-                  <div>
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-100 mb-1">
-                      {prov.subcategory}
-                    </span>
-                    <h4 className="font-serif font-bold text-slate-800 text-base">{prov.name}</h4>
-                  </div>
+            {/* Barra horizontal deslizable de etiquetas */}
+            <div
+              ref={filterScrollRef}
+              className="flex items-center gap-2 overflow-x-auto px-6 py-3 bg-white border-b border-rose-100 whitespace-nowrap shrink-0"
+              style={{ scrollbarWidth: "thin" }}
+            >
+              <button
+                type="button"
+                data-active={selectedSubcategory === null}
+                onClick={() => setSelectedSubcategory(null)}
+                className={`shrink-0 text-[11px] font-bold px-3.5 py-1.5 rounded-full border transition cursor-pointer ${
+                  selectedSubcategory === null
+                    ? "bg-rose-500 text-white border-rose-500 shadow-xs"
+                    : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200"
+                }`}
+              >
+                Todos ({activeCategory.providers.length})
+              </button>
 
-                  <p className="text-xs text-slate-600 leading-relaxed font-light">
-                    {prov.description}
-                  </p>
+              {activeCategory.subcategories.map((sub, i) => {
+                const isActive = selectedSubcategory === sub.name;
+                const count = activeCategory.providers.filter(
+                  (p) => p.subcategory === sub.name
+                ).length;
 
-                  {prov.schedule && (
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-                      <Clock className="w-3.5 h-3.5 text-slate-400" />
-                      <span>{prov.schedule}</span>
-                    </div>
-                  )}
-
-                  {prov.details && (
-                    <p className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200/60">
-                      {prov.details}
-                    </p>
-                  )}
-
-                  <div className="grid grid-cols-2 gap-2 pt-1">
-                    {prov.whatsapp && (
-                      <a
-                        href={`https://wa.me/${prov.whatsapp}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-full transition shadow-xs"
-                      >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>WhatsApp</span>
-                      </a>
-                    )}
-                    <a
-                      href={`tel:${prov.phone}`}
-                      className="inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-rose-500 text-white text-xs font-bold py-2.5 px-3 rounded-full transition shadow-xs"
-                    >
-                      <Phone className="w-4 h-4" />
-                      <span>Llamar</span>
-                    </a>
-                  </div>
-                </div>
-              ))}
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    data-active={isActive}
+                    onClick={() => setSelectedSubcategory(sub.name)}
+                    className={`shrink-0 text-[11px] font-bold px-3.5 py-1.5 rounded-full border transition cursor-pointer ${
+                      isActive
+                        ? "bg-rose-500 text-white border-rose-500 shadow-xs"
+                        : `${sub.bg} ${sub.text} border-white hover:brightness-95`
+                    }`}
+                  >
+                    {sub.name} ({count})
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="p-4 bg-rose-50/50 border-t border-rose-100 text-center">
+            {/* Lista de proveedores */}
+            <div ref={providersScrollRef} className="p-6 flex-1 overflow-y-auto space-y-4">
+              {filteredProviders.length === 0 ? (
+                <div className="text-center py-8 text-xs text-slate-500">
+                  Aún no hay contactos registrados en esta etiqueta.
+                </div>
+              ) : (
+                filteredProviders.map((prov, i) => (
+                  <div
+                    key={i}
+                    className="p-5 rounded-2xl border-2 border-rose-100/70 bg-white shadow-2xs space-y-3"
+                  >
+                    <div>
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-100 mb-1">
+                        {prov.subcategory}
+                      </span>
+                      <h4 className="font-serif font-bold text-slate-800 text-base">{prov.name}</h4>
+                    </div>
+
+                    <p className="text-xs text-slate-600 leading-relaxed font-light">
+                      {prov.description}
+                    </p>
+
+                    {prov.schedule && (
+                      <div className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <span>{prov.schedule}</span>
+                      </div>
+                    )}
+
+                    {prov.details && (
+                      <p className="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200/60">
+                        {prov.details}
+                      </p>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      {prov.whatsapp && (
+                        <a
+                          href={`https://wa.me/${prov.whatsapp}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-full transition shadow-xs"
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                      <a
+                        href={`tel:${prov.phone}`}
+                        className="inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-rose-500 text-white text-xs font-bold py-2.5 px-3 rounded-full transition shadow-xs"
+                      >
+                        <Phone className="w-4 h-4" />
+                        <span>Llamar</span>
+                      </a>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Pie fijo del modal */}
+            <div className="p-4 bg-rose-50/50 border-t border-rose-100 text-center shrink-0">
               <button
-                onClick={() => setSelectedCategoryKey(null)}
-                className="text-xs font-bold text-rose-600 hover:text-rose-800 transition"
+                type="button"
+                onClick={closeModal}
+                className="text-xs font-bold text-rose-600 hover:text-rose-800 transition cursor-pointer"
               >
                 Cerrar ventana
               </button>
