@@ -119,6 +119,13 @@ const categoriesData = {
         description: "Noel Karkajian • Lavadoras, secadoras, aires acondicionados, TV y bombas de agua • Villa 422",
         phone: "0424-8632561",
         whatsapp: "584248632561"
+      },
+      {
+        name: "Cuellitos Pet's",
+        subcategory: "Mascotas",
+        description: "Alba Velásquez • Bandanas y corbatines para mascotas • Villa 32",
+        phone: "0424-8379487",
+        whatsapp: "584248379487"
       }
     ]
   },
@@ -369,6 +376,13 @@ const categoriesData = {
         description: "Jean Perez • Pizzas • Villa 334",
         phone: "0412-0429824",
         whatsapp: "584120429824"
+      },
+      {
+        name: "Lazos y Scrunchies (Accesorios para el Cabello)",
+        subcategory: "Bisutería",
+        description: "Alba Velásquez • Lazos, scrunchies (moñeras) y accesorios para el cabello • Villa 32",
+        phone: "0424-8379487",
+        whatsapp: "584248379487"
       }
     ]
   }
