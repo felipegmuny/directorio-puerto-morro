@@ -412,6 +412,13 @@ const categoriesData = {
         description: "Susy • Villa 558",
         phone: "0424-8779575",
         whatsapp: "584248779575"
+      },
+      {
+        name: "Marea Cacao (Tortas y Postres Artesanales)",
+        subcategory: "Repostería",
+        description: "Mirian Delgado • Villa 319",
+        phone: "0414-8023474",
+        whatsapp: "584148023474"
       }
     ]
   }
