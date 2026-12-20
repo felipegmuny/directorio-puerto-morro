@@ -405,6 +405,13 @@ const categoriesData = {
         description: "Liliana Moy • Ropa • Villa 111",
         phone: "0424-8725241",
         whatsapp: "584248725241"
+      },
+      {
+        name: "Comida Árabe",
+        subcategory: "Alimentos/Bodega",
+        description: "Susy • Villa 558",
+        phone: "0424-8779575",
+        whatsapp: "584248779575"
       }
     ]
   }
