@@ -191,7 +191,8 @@ const categoriesData = {
       { name: "Eventos", bg: "bg-fuchsia-100/80", text: "text-fuchsia-800" },
       { name: "Asesoría", bg: "bg-blue-100/80", text: "text-blue-800" },
       { name: "Papelería / Impresión", bg: "bg-cyan-100/80", text: "text-cyan-800" },
-      { name: "Moda / Confección", bg: "bg-violet-100/80", text: "text-violet-800" }
+      { name: "Moda / Confección", bg: "bg-violet-100/80", text: "text-violet-800" },
+      { name: "Vivero / Plantas", bg: "bg-lime-100/80", text: "text-lime-800" }
     ],
     providers: [
       {
@@ -383,6 +384,27 @@ const categoriesData = {
         description: "Alba Velásquez • Lazos, scrunchies (moñeras) y accesorios para el cabello • Villa 32",
         phone: "0424-8379487",
         whatsapp: "584248379487"
+      },
+      {
+        name: "Vivero de Plantas Frutales y Ornamentales",
+        subcategory: "Vivero / Plantas",
+        description: "Liliana Moy • Plantas frutales y ornamentales • Villa 111",
+        phone: "0424-8725241",
+        whatsapp: "584248725241"
+      },
+      {
+        name: "Venta de Tizana y Hallacas",
+        subcategory: "Alimentos/Bodega",
+        description: "Liliana Moy • Tizana y hallacas • Villa 111",
+        phone: "0424-8725241",
+        whatsapp: "584248725241"
+      },
+      {
+        name: "Venta de Ropa",
+        subcategory: "Moda / Confección",
+        description: "Liliana Moy • Ropa • Villa 111",
+        phone: "0424-8725241",
+        whatsapp: "584248725241"
       }
     ]
   }
