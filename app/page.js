@@ -135,7 +135,7 @@ const categoriesData = {
     emoji: "🎓 🚌 📚",
     bgColor: "bg-sky-50/80",
     borderColor: "border-sky-200/90 hover:border-sky-300",
-    description: "Clases particulares, formación, idiomas, fotocopiado y servicios de traslado.",
+    description: "Colegios, clases particulares, formación, idiomas, fotocopiado y servicios de traslado.",
     subcategories: [
       { name: "Idiomas", bg: "bg-purple-100/80", text: "text-purple-800" },
       { name: "Cursos", bg: "bg-teal-100/80", text: "text-teal-800" },
@@ -143,6 +143,13 @@ const categoriesData = {
       { name: "Taxi", bg: "bg-rose-100/80", text: "text-rose-800" }
     ],
     providers: [
+      {
+        name: "Unidad Educativa Guillermo Meneses",
+        subcategory: "Educación",
+        description: "Institución educativa • Contacto: Ninoska Geraldino",
+        phone: "0424-8095916",
+        whatsapp: "584248095916"
+      },
       {
         name: "Clases de Francés a Domicilio",
         subcategory: "Idiomas",
@@ -618,7 +625,7 @@ export default function HomeDirectory() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-rose-300 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Buscar por nombre, servicio o teléfono (ej. Samira, taxi, pizza)..."
+                  placeholder="Buscar por nombre, servicio o teléfono (ej. Samira, taxi, colegio)..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-12 pr-10 py-3.5 bg-white border-2 border-rose-200/80 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-rose-300 text-sm placeholder:text-rose-300/80 text-slate-700 transition"
